@@ -1,0 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strnstr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ethan <ethan@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/21 16:06:23 by ethan             #+#    #+#             */
+/*   Updated: 2025/11/23 12:46:35 by ethan            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strnstr(const char *big, const char *little, size_t n)
+{
+	size_t	i;
+	size_t	j;
+	size_t	lenlittle;
+
+	lenlittle = ft_strlen(little);
+	i = 0;
+	j = 0;
+	if (lenlittle == 0)
+		return ((char *)big);
+	while (i < n && j < lenlittle && big[i])
+	{
+		if (big[i] == little[j])
+		{
+			i++;
+			j++;
+		}
+		else
+		{
+			i = i - j + 1;
+			j = 0;
+		}
+	}
+	if (j == lenlittle)
+		return ((char *)&big[i - j]);
+	return (NULL);
+}
+
+/*int	main(void)
+{
+#include <stdio.h>
+
+	printf("%s\n", ft_strnstr("aaalualu", "alu", 9));
+	printf("%s\n", ft_strnstr("alalalu", "alu", 7));
+	printf("%s\n", ft_strnstr("aaaalu", "alu", 6));
+}*/
